@@ -1,4 +1,4 @@
-FROM golang:1.26.5-trixie AS dev
+FROM golang:1.27.4-trixie AS dev
 
 # The cache mounts keep the Go module cache and the Go build cache in the
 # Okteto Build Service, which reuses them between builds. The tests of the
@@ -6,7 +6,7 @@ FROM golang:1.26.5-trixie AS dev
 RUN --mount=type=cache,target=/go/pkg/mod \
     --mount=type=cache,target=/root/.cache/go-build \
     GOBIN=/usr/local/bin go install github.com/air-verse/air@v1.67.4 && \
-    GOBIN=/usr/local/bin go install github.com/go-delve/delve/cmd/dlv@v1.27.1
+    GOBIN=/usr/local/bin go install github.com/go-delve/delve/cmd/dlv@v1.27.2
 
 WORKDIR /usr/src/app
 COPY . .
